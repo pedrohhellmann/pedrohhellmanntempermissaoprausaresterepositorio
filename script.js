@@ -1,30 +1,37 @@
-const menuToggle = document.querySelector(".menu-toggle");
-const navigation = document.querySelector(".navigation");
+// Seleciona o botão e a navegação
+const menuToggle = document.getElementById("menuToggle");
+const navigation = document.getElementById("navigation");
 
+// Abre ou fecha o menu ao clicar no botão
 menuToggle.addEventListener("click", () => {
-    const isOpen = navigation.classList.toggle("active");
+    const menuAberto = navigation.classList.toggle("active");
 
-    menuToggle.setAttribute("aria-expanded", isOpen);
+    // Atualiza o estado do botão para acessibilidade
+    menuToggle.setAttribute("aria-expanded", menuAberto);
+
+    // Atualiza o texto acessível do botão
+    menuToggle.setAttribute(
+        "aria-label",
+        menuAberto ? "Fechar menu" : "Abrir menu"
+    );
 });
 
-document.querySelectorAll(".navigation a").forEach(link => {
+// Fecha o menu depois que uma seção é selecionada
+navigation.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => {
         navigation.classList.remove("active");
+
         menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Abrir menu");
     });
 });
 
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-        }
-    });
-}, {
-    threshold: 0.15
-});
+// Fecha o menu ao pressionar a tecla Escape
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        navigation.classList.remove("active");
 
-document.querySelectorAll(".reveal").forEach(section => {
-    observer.observe(section);
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Abrir menu");
+    }
 });
