@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap');
 
+/* Configurações gerais */
 * {
     margin: 0;
     padding: 0;
@@ -16,6 +17,7 @@ body {
     font-family: 'Rajdhani', sans-serif;
 }
 
+/* Cabeçalho e navegação */
 header {
     height: 90px;
     width: 100%;
@@ -35,6 +37,7 @@ header {
     font-size: 30px;
     font-weight: 700;
     letter-spacing: 5px;
+    text-decoration: none;
 }
 
 nav {
@@ -60,6 +63,14 @@ nav a:hover {
     font-size: 25px;
 }
 
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* Seção principal */
 .hero {
     min-height: 650px;
     display: flex;
@@ -112,16 +123,19 @@ nav a:hover {
     background: #a90009;
 }
 
+/* Destaque da tecnologia Relic */
 .relic {
-    min-height: 350px;
+    min-height: 420px;
     padding: 90px 12%;
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 60px;
     background: #101010;
 }
 
 .relic-text {
-    max-width: 650px;
+    max-width: 600px;
 }
 
 .relic h2 {
@@ -137,6 +151,30 @@ nav a:hover {
     line-height: 1.6;
 }
 
+.relic-decoration {
+    width: 300px;
+    height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e50914;
+}
+
+.relic-decoration span {
+    color: #e50914;
+    font-size: 110px;
+    line-height: 1;
+}
+
+.relic-decoration p {
+    color: #888888;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-top: 15px;
+}
+
+/* Cartões de produtos */
 .products {
     padding: 100px 6%;
     text-align: center;
@@ -189,6 +227,7 @@ nav a:hover {
     line-height: 1.5;
 }
 
+/* Área de liderança */
 .leadership {
     padding: 100px 12%;
     display: flex;
@@ -224,6 +263,7 @@ nav a:hover {
     line-height: 1.6;
 }
 
+/* Apresentação da empresa */
 .company {
     min-height: 450px;
     padding: 100px 12%;
@@ -251,6 +291,7 @@ nav a:hover {
     line-height: 1.6;
 }
 
+/* Rodapé */
 footer {
     min-height: 120px;
     padding: 30px 8%;
@@ -272,20 +313,29 @@ footer span {
     font-size: 22px;
 }
 
+/* Animação de entrada das seções */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Ajustes para tablets e celulares */
 @media (max-width: 900px) {
     header {
         height: auto;
-        padding: 25px 5%;
+        min-height: 80px;
+        padding: 20px 5%;
         flex-wrap: wrap;
-        gap: 20px;
     }
 
     nav {
-        order: 3;
-        width: 100%;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 15px 25px;
+        gap: 15px;
     }
 
     .relic,
@@ -294,12 +344,16 @@ footer span {
         text-align: center;
     }
 
-    .product-grid {
-        grid-template-columns: 1fr 1fr;
+    .relic-decoration {
+        width: 80%;
     }
 
     .leadership-image {
         width: 80%;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr 1fr;
     }
 
     footer {
@@ -310,6 +364,38 @@ footer span {
 }
 
 @media (max-width: 600px) {
+    header {
+        justify-content: space-between;
+    }
+
+    .japanese {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .menu-toggle span {
+        width: 27px;
+        height: 2px;
+        background: #e50914;
+    }
+
+    nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
     .hero {
         min-height: 550px;
         padding: 0 8%;

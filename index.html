@@ -5,13 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Arasaka Corporation</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
 
     <header>
-        <div class="logo">ARASAKA</div>
+        <a href="#inicio" class="logo">ARASAKA</a>
 
-        <nav>
+        <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="navigation">
             <a href="#inicio">INÍCIO</a>
             <a href="#tecnologia">TECNOLOGIA</a>
             <a href="#produtos">PRODUTOS</a>
@@ -23,6 +30,7 @@
     </header>
 
     <main>
+
         <section class="hero" id="inicio">
             <div class="hero-content">
                 <p class="subtitle">ARASAKA CORPORATION</p>
@@ -32,7 +40,7 @@
             </div>
         </section>
 
-        <section class="relic" id="tecnologia">
+        <section class="relic reveal" id="tecnologia">
             <div class="relic-text">
                 <p class="subtitle">TECNOLOGIA DE PONTA</p>
                 <h2>RELIC</h2>
@@ -42,18 +50,27 @@
                     os limites entre a memória, a identidade e a existência.
                 </p>
             </div>
+
+            <div class="relic-decoration">
+                <span>ア</span>
+                <p>THE FUTURE IS NOW</p>
+            </div>
         </section>
 
-        <section class="products" id="produtos">
+        <section class="products reveal" id="produtos">
             <p class="subtitle">INOVAÇÃO E EXCELÊNCIA</p>
             <h2>NOSSAS TECNOLOGIAS</h2>
 
             <div class="product-grid">
+
                 <article class="product-card">
                     <img src="arasakatow.png" alt="Arasaka Tower">
                     <div class="product-info">
                         <h3>ARASAKA TOWER</h3>
-                        <p>O símbolo máximo do poder e da influência da Arasaka em Night City.</p>
+                        <p>
+                            O símbolo máximo do poder e da influência
+                            da Arasaka em Night City.
+                        </p>
                     </div>
                 </article>
 
@@ -61,7 +78,10 @@
                     <img src="arasaka_bi.png" alt="Arasaka BI">
                     <div class="product-info">
                         <h3>ARASAKA BI</h3>
-                        <p>Tecnologia desenvolvida para proteger os interesses e o futuro da corporação.</p>
+                        <p>
+                            Tecnologia e inovação desenvolvidas para
+                            proteger o que realmente importa.
+                        </p>
                     </div>
                 </article>
 
@@ -69,29 +89,33 @@
                     <img src="soldados.png" alt="Soldados da Arasaka">
                     <div class="product-info">
                         <h3>SEGURANÇA ARASAKA</h3>
-                        <p>Profissionais altamente treinados e preparados para qualquer situação.</p>
+                        <p>
+                            Profissionais altamente treinados e
+                            preparados para qualquer situação.
+                        </p>
                     </div>
                 </article>
+
             </div>
         </section>
 
-        <section class="leadership" id="lideranca">
+        <section class="leadership reveal" id="lideranca">
             <div class="leadership-image">
                 <img src="saburo.png" alt="Saburo Arasaka">
             </div>
 
             <div class="leadership-text">
                 <p class="subtitle">TRADIÇÃO E PODER</p>
-                <h2>UM LEGADO.<br>UMA VISÃO.</h2>
+                <h2>SABURO<br>ARASAKA.</h2>
                 <p>
                     Sob a liderança de Saburo Arasaka, a corporação
-                    consolidou seu poder e influência ao redor do mundo.
-                    Sua visão continua moldando o futuro da Arasaka.
+                    construiu um legado de poder, influência e
+                    excelência tecnológica.
                 </p>
             </div>
         </section>
 
-        <section class="company" id="empresa">
+        <section class="company reveal" id="empresa">
             <div class="company-content">
                 <p class="subtitle">DESDE 1915</p>
                 <h2>O MUNDO É NOSSO FUTURO.</h2>
@@ -102,6 +126,7 @@
                 </p>
             </div>
         </section>
+
     </main>
 
     <footer>
